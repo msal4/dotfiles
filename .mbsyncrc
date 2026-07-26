@@ -4,6 +4,7 @@ Port 993
 User salsarray@icloud.com
 PassCmd "gpg -q --decrypt ~/.mutt/icloud-pass.ggp"
 TLSType IMAPS
+AuthMechs LOGIN
 
 IMAPStore icloud-remote
 Account icloud
@@ -17,7 +18,7 @@ SubFolders Verbatim
 Channel icloud
 Far :icloud-remote:
 Near :icloud-local:
-Patterns *
+Patterns * !~/Mail/iCloud/~/Mail/iCloud/Deleted\ Messages
 Create Both
 Expunge Both
 SyncState *

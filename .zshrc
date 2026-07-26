@@ -39,3 +39,6 @@ alias icat="kitten icat"
 export GPG_TTY=$(tty)
 
 [[ -f ~/.env_vars ]] && source ~/.env_vars
+eval "$(direnv hook zsh)"
+
+export NTFY_TOPIC="sal_5678cl_65rn"
