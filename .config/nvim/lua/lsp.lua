@@ -9,8 +9,7 @@ vim.diagnostic.enable(false, …)
 
 vim.lsp.enable('ts_ls')
 vim.lsp.enable('gopls')
-vim.lsp.enable('dartls')
-vim.lsp.enable('zls')
+vim.lsp.enable('rust_analyzer')
 
 local cmp = require('cmp')
 

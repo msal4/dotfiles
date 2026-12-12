@@ -48,8 +48,6 @@ xset s 600
 
 gpg -q --decrypt ~/.mutt/icloud-pass.ggp
 
-dwmstat > ~/.dwmstat.log &
-
 external_monitor=$(xrandr --listmonitors | grep -ioE "HDMI-[0-9]+|DP-1" | uniq)
 internal_monitor=$(xrandr --listmonitors | grep -ioE "DP-2" | uniq)
 
@@ -61,12 +59,23 @@ elif [ -n $internal_monitor ]; then
 	xrandr --output $internal_monitor --scale 0.5x0.5
 fi
 
-feh --bg-fill ~/Pictures/background.jpg &
-
 export XCOMPOSEFILE=$HOME/.XCompose
+export BROWSER=firefox
 
 setxkbmap -option compose:lwin,compose:ralt
 
 dbus-update-activation-environment --all
 
-dbus-launch ssh-agent dwm
+# pick session: `startx` -> dwm, `startx xfce` -> XFCE
+session=${1:-dwm}
+
+case "$session" in
+	xfce)
+		exec dbus-launch --exit-with-session ssh-agent startxfce4
+		;;
+	*)
+		dwmstat > ~/.dwmstat.log &
+		feh --bg-fill ~/Pictures/background.jpg &
+		exec dbus-launch ssh-agent dwm
+		;;
+esac

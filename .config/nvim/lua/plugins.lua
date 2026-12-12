@@ -35,6 +35,7 @@ local plugins = {
 				html = { "prettier" },
 				go = { "goimports", "gofmt" },
 				dart = { "dart_format" },
+				rust = { "rustfmt" },
 			},
 			format_on_save = {
 				timeout_ms = 2000,
@@ -69,6 +70,17 @@ local plugins = {
 				vim.keymap.set('n', '<leader>fb', ':Buffers<CR>', { desc = 'Find buffers' })
 				vim.keymap.set('n', '<leader>fh', ':Helptags<CR>', { desc = 'Help tags' })
 			end,
+	},
+	{
+		'stevearc/oil.nvim',
+		---@module 'oil'
+		---@type oil.SetupOpts
+		opts = {},
+		-- Optional dependencies
+		--  dependencies = { { "nvim-mini/mini.icons", opts = {} } },
+		-- dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
+		-- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
+		lazy = false,
 	}
 }
 
@@ -77,3 +89,4 @@ require("lazy").setup({
 	spec = plugins,
 	checker = { enabled = false },
 })
+

@@ -1,5 +1,5 @@
 PROMPT='%F{green}%n@%m%f %F{blue}%~%f $ '
-RPROMPT='%(?.%F{green}.%F{red})%(?..[%?]) %T%f'
+setopt PROMPT_SUBST
 
 bindkey -v
 
@@ -43,6 +43,12 @@ alias icat="kitten icat"
 export GPG_TTY=$(tty)
 
 [[ -f ~/.env_vars ]] && source ~/.env_vars
-eval "$(direnv hook zsh)"
+command -v direnv && eval "$(direnv hook zsh)"
 
+export BROWSER=firefox
+
+# start XFCE instead of dwm (see ~/.xinitrc)
+alias sx-xfce="startx ~/.xinitrc xfce"
 export NTFY_TOPIC="sal_5678cl_65rn"
+export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
