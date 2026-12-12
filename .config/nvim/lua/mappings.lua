@@ -74,3 +74,5 @@ vim.keymap.set("n", "<leader>cl", function()
   vim.fn.system(cmd, loc)
   vim.notify("Copied: " .. loc, vim.log.levels.INFO)
 end, { desc = "Copy file:line to clipboard" })
+
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
