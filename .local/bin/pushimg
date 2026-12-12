@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+host="$1"
+scriptname="$(basename "$0")"
+usage() {
+	echo "usage: $scriptname <ssh_host>" >&2 && exit
+}
+
+[ -z "$host" ] && usage
+
+imgpath='/tmp/clip.png'
+
+transfer() {
+	local host=${1:?transfer: no host} dest=${2:?transfer: no dest}
+	ssh "$host" "cat > '$dest'"
+}
+
+pngpaste - | transfer "$host" "$imgpath" && echo "pushed clipboard image to $host:$imgpath"

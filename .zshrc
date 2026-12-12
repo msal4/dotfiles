@@ -1,5 +1,5 @@
 PROMPT='%F{green}%n@%m%f %F{blue}%~%f $ '
-RPROMPT='%(?.%F{green}.%F{red})%(?..[%?]) %T%f'
+setopt PROMPT_SUBST
 
 bindkey -v
 
@@ -46,3 +46,5 @@ export GPG_TTY=$(tty)
 eval "$(direnv hook zsh)"
 
 export NTFY_TOPIC="sal_5678cl_65rn"
+export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
